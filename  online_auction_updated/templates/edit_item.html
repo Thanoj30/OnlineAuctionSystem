@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Item | BidSpace</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/dashboard">{{username}}</a>
+        <nav>
+            <a href="/auction">Auctions</a>
+            <a href="/dashboard">Add Item</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout" class="nav-button">Logout</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-title">
+            <p class="eyebrow">Manage Listing</p>
+            <h1>Edit Auction Item #{{item_id}}</h1>
+            {{message}}
+        </section>
+
+        <section class="content-panel">
+            <form action="/edit-item" method="POST">
+                <input type="hidden" name="item_id" value="{{item_id}}">
+
+                <label for="item_name">Item Name</label>
+                <input id="item_name" name="item_name" type="text" value="{{item_name}}" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" required>{{description}}</textarea>
+
+                <label for="starting_price">Starting Price</label>
+                <input id="starting_price" name="starting_price" type="number" min="1" step="1" value="{{starting_price}}" required>
+
+                <div class="form-row">
+                    <div class="field-group">
+                        <label for="closing_date">Closing Date</label>
+                        <input id="closing_date" name="closing_date" type="date" value="{{closing_date}}" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="closing_time">Closing Time</label>
+                        <input id="closing_time" name="closing_time" type="time" value="{{closing_time}}" required>
+                    </div>
+                </div>
+
+                <div class="seller-actions-row">
+                    <button type="submit">Save Changes</button>
+                    <a class="secondary-action-button" href="/auction">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

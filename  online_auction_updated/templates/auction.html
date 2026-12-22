@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction | BidSpace</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/dashboard">{{username}}</a>
+        <nav>
+            <a href="/auction">Auctions</a>
+            <a href="/dashboard">Add Item</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout" class="nav-button">Logout</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-title">
+            <p class="eyebrow">Live Listings</p>
+            <h1>Auction Items</h1>
+            {{message}}
+        </section>
+
+        <section class="auction-toolbar">
+            <div class="filter-tabs">
+                {{filter_tabs}}
+            </div>
+            <form class="search-form" action="/auction" method="GET">
+                <input type="hidden" name="filter" value="{{current_filter}}">
+                <input type="search" name="q" value="{{search_query}}" placeholder="Search by item name, ID, or seller">
+                <button type="submit">Search</button>
+                {{clear_search_link}}
+            </form>
+        </section>
+
+        {{auction_sections}}
+    </main>
+
+    <script>
+        (function () {
+            function updateCountdowns() {
+                const now = Date.now();
+                document.querySelectorAll('.countdown-badge[data-deadline]').forEach(function (el) {
+                    const target = new Date(el.getAttribute('data-deadline')).getTime();
+                    if (isNaN(target)) return;
+                    const diffSec = Math.floor((target - now) / 1000);
+                    if (diffSec <= 0) {
+                        el.textContent = 'Deadline passed';
+                        el.classList.add('expired');
+                        return;
+                    }
+                    const totalMin = Math.floor(diffSec / 60);
+                    if (totalMin < 1) {
+                        el.textContent = diffSec + 's left';
+                        return;
+                    }
+                    const days = Math.floor(totalMin / (60 * 24));
+                    const hours = Math.floor((totalMin % (60 * 24)) / 60);
+                    const mins = totalMin % 60;
+                    if (days > 0) {
+                        el.textContent = days + 'd ' + hours + 'h left';
+                    } else if (hours > 0) {
+                        el.textContent = hours + 'h ' + mins + 'm left';
+                    } else {
+                        el.textContent = mins + 'm left';
+                    }
+                });
+            }
+            updateCountdowns();
+            setInterval(updateCountdowns, 15000);
+        })();
+    </script>
+</body>
+</html>

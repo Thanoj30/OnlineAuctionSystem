@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | BidSpace</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">BidSpace</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login" class="nav-button">Login</a>
+        </nav>
+    </header>
+
+    <main class="center-layout">
+        <section class="form-panel">
+            <p class="eyebrow">Create Account</p>
+            <h1>Register</h1>
+            {{message}}
+            <form action="/register" method="POST">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Enter full name" required>
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="Enter email address" required>
+
+                <label for="mobile">Mobile Number</label>
+                <input id="mobile" name="mobile" type="tel" placeholder="Enter mobile number" pattern="[0-9]{10,15}" title="Enter a valid mobile number (10 to 15 digits)" required>
+
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="Choose username" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Create password" required>
+
+                <button type="submit">Create Account</button>
+            </form>
+            <p class="small-text">Your account details are stored in users.txt for this beginner version.</p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# username,password,full_name,email,mobile
+shiva22,123456789,shiva,shiva@gmail.com,8374559548
+pavan99,123321,pavan,pavan@gmail.com,1234567890
+abcxyz,abcxyz,shekhar,shekhar@gmail.com,9876543212

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BidSpace</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/dashboard">{{username}}</a>
+        <nav>
+            <a href="/auction">Auctions</a>
+            <a href="/dashboard">Add Item</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout" class="nav-button">Logout</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-title">
+            <p class="eyebrow">Account</p>
+            <h1>My Profile</h1>
+            {{message}}
+        </section>
+
+        <section class="content-panel">
+            <h2>Account Details</h2>
+            <div class="profile-details">
+                <div class="price-row"><span>Full Name</span><strong>{{full_name}}</strong></div>
+                <div class="price-row"><span>Username</span><strong>{{username}}</strong></div>
+                <div class="price-row"><span>Email</span><strong>{{email}}</strong></div>
+                <div class="price-row"><span>Mobile Number</span><strong>{{mobile}}</strong></div>
+            </div>
+        </section>
+
+        <section class="content-panel">
+            <h2>Change Password</h2>
+            <form action="/profile/password" method="POST">
+                <label for="current_password">Current Password</label>
+                <input id="current_password" name="current_password" type="password" placeholder="Enter current password" required>
+
+                <label for="new_password">New Password</label>
+                <input id="new_password" name="new_password" type="password" placeholder="Enter new password" required>
+
+                <label for="confirm_password">Confirm New Password</label>
+                <input id="confirm_password" name="confirm_password" type="password" placeholder="Re-enter new password" required>
+
+                <button type="submit">Update Password</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

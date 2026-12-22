@@ -1,0 +1,4 @@
+# bid_id|item_id|bidder_username|bid_amount
+1|1|thanoj30|20000
+2|2|shiva22|2000
+3|3|pavan99|40000
